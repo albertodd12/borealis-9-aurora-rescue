@@ -121,16 +121,6 @@ export function drawCockpit(ctx, p, state, time) {
   grad.addColorStop(0, '#26384a'); grad.addColorStop(1, '#0e1a28');
   ctx.fillStyle = grad; ctx.fillRect(150, panelY, W - 300, H - panelY);
   ctx.fillStyle = '#0a141f'; ctx.fillRect(150, panelY, W - 300, 16);
-  // Throttle quadrant (left) and control stick (centre) for panel depth.
-  ctx.fillStyle = '#162636'; ctx.beginPath(); ctx.roundRect(158, panelY + 118, 34, 96, 8); ctx.fill();
-  ctx.strokeStyle = '#7df0ff'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(175, panelY + 200); ctx.lineTo(175, panelY + 200 - p.throttle * 62); ctx.stroke();
-  ctx.fillStyle = '#ff5a36'; ctx.beginPath(); ctx.arc(175, panelY + 198 - p.throttle * 62, 11, 0, 7); ctx.fill();
-  ctx.strokeStyle = '#0a141f'; ctx.lineWidth = 17; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(W / 2, H + 6); ctx.lineTo(W / 2 - p.roll * 44, panelY + 196); ctx.stroke();
-  ctx.fillStyle = '#22384c'; ctx.beginPath();
-  ctx.ellipse(W / 2 - p.roll * 44, panelY + 188, 27, 19, -p.roll * 0.5, 0, 7); ctx.fill();
-  ctx.fillStyle = '#ff4040'; ctx.beginPath(); ctx.arc(W / 2 - p.roll * 44 - 12, panelY + 182, 6, 0, 7); ctx.fill();
   drawMfdTerrain(ctx, 196, panelY + 30, 252, 140, p, state);
   drawAttitude(ctx, W / 2, panelY + 100, 76, p);
   drawMfdEngine(ctx, W - 448, panelY + 30, 252, 140, p, state);
@@ -150,6 +140,18 @@ export function drawCockpit(ctx, p, state, time) {
     ctx.fillStyle = col === '#33465e' || col === '#4a2c2c' || col === '#2c4a3a' ? '#cfe8f2' : '#071426'; ctx.font = '900 13px Arial, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(label, x + 48, y + 20);
   });
+  // Throttle quadrant (left) and control stick (centre) for panel depth.
+  ctx.fillStyle = '#162636'; ctx.beginPath(); ctx.roundRect(158, panelY + 118, 34, 96, 8); ctx.fill();
+  ctx.strokeStyle = '#7df0ff'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(175, panelY + 200); ctx.lineTo(175, panelY + 200 - p.throttle * 62); ctx.stroke();
+  ctx.fillStyle = '#ff5a36'; ctx.beginPath(); ctx.arc(175, panelY + 198 - p.throttle * 62, 11, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#0a141f'; ctx.lineWidth = 17; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(W / 2, H + 6); ctx.lineTo(W / 2 - p.roll * 44, panelY + 196); ctx.stroke();
+  ctx.fillStyle = '#22384c'; ctx.beginPath();
+  ctx.ellipse(W / 2 - p.roll * 44, panelY + 188, 27, 19, -p.roll * 0.5, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ff4040'; ctx.beginPath(); ctx.arc(W / 2 - p.roll * 44 - 12, panelY + 182, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = '#aef4ff'; ctx.font = '900 13px Arial, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('THR', 175, panelY + 232);
   void time;
 }
 

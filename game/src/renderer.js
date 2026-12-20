@@ -153,7 +153,8 @@ function drawFarRidges(ctx, cam) {
   }
 }
 
-export function drawTerrain(ctx, cam) {
+const PHASE_TINT = [[1.1, 0.99, 0.8], [0.94, 0.8, 0.98], [0.8, 0.88, 0.96], [0.72, 0.84, 1.08]];
+export function drawTerrain(ctx, cam, phase = 0) {
   // World-aligned facet grid: irregular low-poly facets, not a camera quilt.
   const step = 300;
   const x0 = Math.floor((cam.x - 7500) / step) * step;
@@ -180,7 +181,8 @@ export function drawTerrain(ctx, cam) {
       + Math.abs(q.corners[1].y - q.corners[3].y)) / (step * 1.6);
     let rgb = terrainColor(q.mx, q.mz, mh, slope);
     const shade = clamp(0.985 + (q.corners[1].y - q.corners[0].y) / 2600, 0.94, 1.03);
-    rgb = rgb.map((v) => clamp(v * shade, 0, 255));
+    const tint = PHASE_TINT[phase] || PHASE_TINT[0];
+    rgb = rgb.map((v, i) => clamp(v * shade * tint[i], 0, 255));
     poly(ctx, q.pts, fogMix(rgb, q.dist));
   }
 }

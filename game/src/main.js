@@ -50,7 +50,7 @@ function poseShot(name) {
     m.pod = { x: ROUTE.outpost.x - 60, y: 72, z: ROUTE.outpost.z - 40, landed: true };
     state.camera = 'chase';
   } else if (name === 'landing') {
-    Object.assign(p, { x: 14, y: 104, z: 11760, heading: 0.01, pitch: -0.045, roll: 0.03,
+    Object.assign(p, { x: 14, y: 118, z: 11620, heading: 0.01, pitch: -0.045, roll: 0.03,
       speed: 74, throttle: 0.42, gear: true, flaps: 1, fuel: 51, g: 1.0, vsi: -4.2, agl: 76 });
     m.phase = 3; m.gate = 3; m.score = 1650; m.escort = 100;
     state.camera = 'chase';
@@ -70,7 +70,7 @@ const input = makeInput(canvas, {
 function render() {
   const cam = makeCamera(state.plane, state.camera);
   drawSky(ctx, cam, state.time, state.mission.phase);
-  drawTerrain(ctx, cam);
+  drawTerrain(ctx, cam, state.mission.phase);
   drawObjects(ctx, cam, state, state.time);
   if (state.camera === 'cockpit') {
     drawCockpit(ctx, state.plane, state, state.time);

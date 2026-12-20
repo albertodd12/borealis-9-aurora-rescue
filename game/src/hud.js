@@ -92,7 +92,7 @@ export function drawHud(ctx, state, cam, opts = {}) {
     ctx.beginPath(); ctx.moveTo(W - 48, y); ctx.lineTo(i === 0 ? W - 68 : W - 58, y); ctx.stroke();
   }
   ctx.fillStyle = 'rgba(223,248,255,0.85)'; ctx.font = '700 13px Arial, sans-serif'; ctx.textAlign = 'right';
-  for (let i = -2; i <= 2; i += 2) ctx.fillText(fmt(alt + i * 200), W - 72, 376 + i * 17);
+  for (let i = -2; i <= 2; i += 2) if (alt + i * 200 > 0) ctx.fillText(fmt(alt + i * 200), W - 72, 376 + i * 17);
   ctx.textAlign = 'left';
   // Pitch ladder + velocity vector at the centre.
   if (opts.cockpit) { ctx.save();
@@ -118,7 +118,8 @@ export function drawHud(ctx, state, cam, opts = {}) {
   ctx.moveTo(W / 2, H * 0.47 - 34); ctx.lineTo(W / 2, H * 0.47 - 20);
   ctx.stroke();
   if (!opts.cockpit) {
-    const ax = 300, ay = H - 150, ar = 36;
+    const ax = 84, ay = H - 168, ar = 36;
+    plate(ctx, 26, H - 216, 116, 96);
     ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, ar, 0, 7); ctx.clip();
     ctx.translate(ax, ay); ctx.rotate(-p.roll);
     ctx.fillStyle = '#2e7fb8'; ctx.fillRect(-ar, -ar + p.pitch * 60, ar * 2, ar);
