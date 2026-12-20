@@ -1,0 +1,9 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#071426;overflow:hidden;font-family:Verdana,Geneva,sans-serif}
+#stage{height:100%;display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 0%,#12365c 0%,#071426 62%)}
+#game{width:min(100vw,160vh);height:auto;aspect-ratio:1280/800;display:block;box-shadow:0 24px 80px rgba(0,0,0,.55);background:#0b1f33}
+#touch{display:none}
+@media(pointer:coarse){
+  #touch{display:flex;position:fixed;left:0;right:0;bottom:10px;justify-content:center;gap:8px}
+  #touch button{border:2px solid rgba(125,240,255,.8);background:rgba(4,24,42,.72);color:#dff8ff;border-radius:12px;padding:12px 14px;font-weight:700}
+}
