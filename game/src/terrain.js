@@ -39,7 +39,7 @@ export function terrainColor(x, z, h, slope) {
   if (h < 14 && Math.abs(x - fjordCenter(z)) < 880) {
     // Frozen fjord: pale ice sheets blending into deep teal leads.
     const crack = fbm(x / 700, z / 700);
-    const t = Math.max(0, Math.min(1, (crack - 0.45) * 2.8));
+    const t = Math.max(0, Math.min(1, (crack - 0.34) * 1.9));
     return [16 + t * 150, 78 + t * 138, 112 + t * 122];
   }
   const caldera = Math.hypot(x - 1500, z - 6600);
@@ -80,7 +80,7 @@ export function pinesNear(cx, cz) {
       const x = fjordCenter(gz * cell) + gx * cell + r * 180;
       const z = gz * cell + r * 260;
       const h = terrainHeight(x, z);
-      if (h > 14 && h < 240) out.push({ x, y: h, z, s: 44 + r * 44 });
+      if (h > 14 && h < 240 && !(Math.abs(x) < 620 && z > 10800)) out.push({ x, y: h, z, s: 44 + r * 44 });
     }
   }
   return out.filter((p) => Math.hypot(p.x - cx, p.z - cz) < 9500);

@@ -325,7 +325,12 @@ function drawRunway(ctx, cam, time) {
   // Approach light gantry flashing in sequence.
   for (let i = 0; i < 6; i++) {
     const lp = project(cam, x, y + 10, z0 - 140 - i * 150);
-    if (lp && Math.floor(time * 3 + i) % 6 === 0) glowDot(ctx, lp, clamp(8 * lp.s, 2, 10), 'rgba(255,255,255,0.95)');
+    if (!lp) continue;
+    ctx.strokeStyle = 'rgba(220,235,245,0.8)'; ctx.lineWidth = clamp(3 * lp.s, 1, 4);
+    ctx.beginPath(); ctx.moveTo(lp.x - 26 * lp.s, lp.y); ctx.lineTo(lp.x + 26 * lp.s, lp.y); ctx.stroke();
+    const bright = Math.floor(time * 3 + i) % 6 === 0;
+    glowDot(ctx, lp, clamp((bright ? 7 : 3.4) * lp.s, 1.2, 8),
+      bright ? 'rgba(255,255,255,0.95)' : 'rgba(200,225,240,0.55)');
   }
 }
 

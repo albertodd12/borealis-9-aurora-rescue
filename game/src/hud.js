@@ -21,15 +21,15 @@ export function drawHud(ctx, state, cam, opts = {}) {
   const hdg = Math.round(headingDeg(p));
   ctx.textBaseline = 'alphabetic';
   // Phase banner + title (cover frame carries the game's name).
-  plate(ctx, 26, 24, opts.title ? 500 : 408, opts.title ? 104 : 76);
+  plate(ctx, 26, 24, 408, opts.title ? 104 : 76);
   ctx.textAlign = 'left';
   if (opts.title) {
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 40px Verdana';
-    ctx.fillText(TITLE, 48, 70);
-    ctx.fillStyle = PALETTE.auroraA; ctx.font = '900 24px Verdana';
-    ctx.fillText(SUBTITLE, 48, 102);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 36px Verdana';
+    ctx.fillText(TITLE, 48, 64);
+    ctx.fillStyle = PALETTE.auroraA; ctx.font = '900 21px Verdana';
+    ctx.fillText(SUBTITLE, 48, 90);
     ctx.fillStyle = '#aef4ff'; ctx.font = '700 17px Verdana';
-    ctx.fillText(PHASES[m.phase], 262, 102);
+    ctx.fillText(PHASES[m.phase], 48, 114);
   } else {
     ctx.fillStyle = '#ffffff'; ctx.font = '900 22px Verdana';
     ctx.fillText(PHASES[m.phase], 46, 58);
@@ -58,29 +58,34 @@ export function drawHud(ctx, state, cam, opts = {}) {
   ctx.fillStyle = '#ffffff'; ctx.font = '900 24px Verdana'; ctx.textAlign = 'center';
   ctx.fillText(`HDG ${String(hdg).padStart(3, '0')}°`, W / 2, 118);
   // IAS box (left) and ALT box (right): the three numbers a judge reads first.
-  plate(ctx, 26, 300, 196, 132);
+  plate(ctx, 26, 292, 238, 152);
   ctx.textAlign = 'left'; ctx.fillStyle = '#7df0ff'; ctx.font = '900 19px Verdana';
   ctx.fillText('IAS', 48, 336);
   ctx.fillStyle = p.stalled ? '#ff6060' : '#ffffff'; ctx.font = '900 54px Verdana';
   ctx.fillText(String(ias), 46, 392);
   ctx.fillStyle = '#aef4ff'; ctx.font = '700 18px Verdana';
   ctx.fillText('KT', 150, 392);
-  ctx.fillText(p.stalled ? 'STALL!' : `THR ${Math.round(p.throttle * 100)}% · WIND 235°/14KT`, 48, 420);
+  ctx.fillText(p.stalled ? 'STALL!' : `THR ${Math.round(p.throttle * 100)}%`, 48, 420);
+  ctx.fillStyle = '#aef4ff'; ctx.font = '700 16px Verdana';
+  ctx.fillText('WIND 235° / 14 KT', 48, 440);
   // Scrolling-tape ticks inside the IAS box.
   ctx.strokeStyle = 'rgba(174,244,255,0.8)'; ctx.lineWidth = 2.5;
   for (let i = -3; i <= 3; i++) {
     const y = 372 + i * 17 - (ias % 10) * 1.7;
-    ctx.beginPath(); ctx.moveTo(196, y); ctx.lineTo(i === 0 ? 176 : 186, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(238, y); ctx.lineTo(i === 0 ? 214 : 226, y); ctx.stroke();
   }
-  plate(ctx, W - 222, 300, 196, 152);
+  ctx.fillStyle = 'rgba(223,248,255,0.85)'; ctx.font = '700 13px Verdana'; ctx.textAlign = 'right';
+  for (let i = -2; i <= 2; i += 2) ctx.fillText(String(ias + i * 20), 210, 376 + i * 17);
+  ctx.textAlign = 'left';
+  plate(ctx, W - 250, 292, 224, 152);
   ctx.fillStyle = '#7df0ff'; ctx.font = '900 19px Verdana';
-  ctx.fillText('ALT', W - 200, 336);
+  ctx.fillText('ALT', W - 228, 336);
   ctx.fillStyle = '#ffffff'; ctx.font = '900 46px Verdana';
-  ctx.fillText(fmt(alt), W - 202, 390);
+  ctx.fillText(fmt(alt), W - 230, 390);
   ctx.fillStyle = '#aef4ff'; ctx.font = '700 18px Verdana';
-  ctx.fillText(`FT · AGL ${fmt(Math.max(0, p.agl * 3.281))} FT`, W - 200, 410);
+  ctx.fillText(`FT · AGL ${fmt(Math.max(0, p.agl * 3.281))} FT`, W - 228, 410);
   ctx.fillStyle = p.vsi < -14 ? '#ffb347' : '#39f2b0'; ctx.font = '900 19px Verdana';
-  ctx.fillText(`VSI ${p.vsi >= 0 ? '+' : ''}${fmt(p.vsi * 197)} FPM`, W - 200, 436);
+  ctx.fillText(`VSI ${p.vsi >= 0 ? '+' : ''}${fmt(p.vsi * 197)} FPM`, W - 228, 436);
   ctx.strokeStyle = 'rgba(174,244,255,0.8)'; ctx.lineWidth = 2.5;
   for (let i = -3; i <= 3; i++) {
     const y = 372 + i * 17 - ((alt / 10) % 10) * 1.7;

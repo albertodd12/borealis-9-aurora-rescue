@@ -58,7 +58,7 @@ export function drawJet(ctx, p, time, cx = W / 2, cy = H * 0.66, scale = 1) {
   glass.addColorStop(0, '#bdf3ff'); glass.addColorStop(0.45, '#1d6f96'); glass.addColorStop(1, '#0a2c48');
   ctx.beginPath(); ctx.ellipse(0, -108, 24, 58, 0, 0, 7); ctx.fillStyle = glass; ctx.fill();
   ctx.strokeStyle = 'rgba(57,242,176,0.85)'; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.ellipse(-6, -116, 18, 34, -0.3, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-3, -114, 13, 30, -0.25, Math.PI * 1.1, Math.PI * 1.7); ctx.stroke();
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
   ctx.beginPath(); ctx.ellipse(-11, -128, 7, 15, -0.35, 0, 7); ctx.fill();
   // Intakes and twin exhausts with afterburner glow.
@@ -121,6 +121,16 @@ export function drawCockpit(ctx, p, state, time) {
   grad.addColorStop(0, '#26384a'); grad.addColorStop(1, '#0e1a28');
   ctx.fillStyle = grad; ctx.fillRect(150, panelY, W - 300, H - panelY);
   ctx.fillStyle = '#0a141f'; ctx.fillRect(150, panelY, W - 300, 16);
+  // Throttle quadrant (left) and control stick (centre) for panel depth.
+  ctx.fillStyle = '#162636'; ctx.beginPath(); ctx.roundRect(158, panelY + 118, 34, 96, 8); ctx.fill();
+  ctx.strokeStyle = '#7df0ff'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(175, panelY + 200); ctx.lineTo(175, panelY + 200 - p.throttle * 62); ctx.stroke();
+  ctx.fillStyle = '#ff5a36'; ctx.beginPath(); ctx.arc(175, panelY + 198 - p.throttle * 62, 11, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#0a141f'; ctx.lineWidth = 17; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(W / 2, H + 6); ctx.lineTo(W / 2 - p.roll * 44, panelY + 196); ctx.stroke();
+  ctx.fillStyle = '#22384c'; ctx.beginPath();
+  ctx.ellipse(W / 2 - p.roll * 44, panelY + 188, 27, 19, -p.roll * 0.5, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ff4040'; ctx.beginPath(); ctx.arc(W / 2 - p.roll * 44 - 12, panelY + 182, 6, 0, 7); ctx.fill();
   drawMfdTerrain(ctx, 196, panelY + 30, 252, 140, p, state);
   drawAttitude(ctx, W / 2, panelY + 100, 76, p);
   drawMfdEngine(ctx, W - 448, panelY + 30, 252, 140, p, state);
@@ -152,6 +162,8 @@ function mfdFrame(ctx, x, y, w, h, title) {
 
 function drawMfdTerrain(ctx, x, y, w, h, p, state) {
   mfdFrame(ctx, x, y, w, h, 'TERRAIN · NAV');
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(x + 6, y + 30, w - 12, h - 66, 8); ctx.clip();
   // Contour rings and the route line to the target.
   for (let i = 5; i > 0; i--) {
     ctx.strokeStyle = i % 2 ? 'rgba(57,242,176,0.75)' : 'rgba(255,179,71,0.7)';
@@ -162,7 +174,7 @@ function drawMfdTerrain(ctx, x, y, w, h, p, state) {
   ctx.strokeStyle = '#ff5a36'; ctx.lineWidth = 4; ctx.setLineDash([9, 7]);
   ctx.beginPath(); ctx.moveTo(x + 40, y + h - 24);
   ctx.quadraticCurveTo(x + w * 0.55, y + h * 0.45, x + w - 42, y + 44); ctx.stroke();
-  ctx.setLineDash([]);
+  ctx.setLineDash([]); ctx.restore();
   ctx.fillStyle = '#fff';
   ctx.beginPath(); ctx.moveTo(x + w / 2, y + h * 0.62 - 13);
   ctx.lineTo(x + w / 2 - 10, y + h * 0.62 + 11); ctx.lineTo(x + w / 2 + 10, y + h * 0.62 + 11);
