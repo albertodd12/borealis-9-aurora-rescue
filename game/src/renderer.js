@@ -40,10 +40,17 @@ function poly(ctx, pts, fill) {
   ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
 }
 
-export function drawSky(ctx, cam, time) {
+const PHASE_SKY = [
+  ['#0a2140', '#1a4a72', '#5d93ad', '#c9a877'],  // fjord golden-blue twilight
+  ['#140f26', '#33254d', '#5c4a63', '#a8765a'],  // caldera volcanic dusk
+  ['#16222e', '#2c4256', '#546b7d', '#93a8b5'],  // escort grey storm
+  ['#081a33', '#123d63', '#3d7d99', '#7fb6c9'],  // final floodlit night
+];
+export function drawSky(ctx, cam, time, phase = 0) {
+  const sky = PHASE_SKY[phase] || PHASE_SKY[0];
   const g = ctx.createLinearGradient(0, 0, 0, H * 0.72);
-  g.addColorStop(0, PALETTE.skyTop); g.addColorStop(0.45, PALETTE.skyMid);
-  g.addColorStop(0.82, '#3d7d99'); g.addColorStop(1, PALETTE.horizon);
+  g.addColorStop(0, sky[0]); g.addColorStop(0.45, sky[1]);
+  g.addColorStop(0.82, sky[2]); g.addColorStop(1, sky[3]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // Stars fading toward the horizon.
   ctx.fillStyle = '#eaf8ff';
@@ -271,7 +278,7 @@ export function drawObjects(ctx, cam, state, time) {
       ctx.fillStyle = '#ff5a36';
       const s = clamp(14 * pp.s, 5, 30);
       ctx.fillRect(pp.x - s / 2, pp.y - s / 2, s, s * 0.8);
-      ctx.fillStyle = '#fff'; ctx.font = `700 ${clamp(s * 0.55, 7, 16)}px Verdana`;
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${clamp(s * 0.55, 7, 16)}px Arial, sans-serif`;
       ctx.textAlign = 'center'; ctx.fillText('+', pp.x, pp.y + s * 0.22);
     }
   }
@@ -308,7 +315,7 @@ function drawRunway(ctx, cam, time) {
   const num = project(cam, x, y + 2, z0 + 620);
   if (num && num.z < 7000) {
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-    ctx.font = `900 ${clamp(120 * num.s, 12, 92)}px Verdana`;
+    ctx.font = `900 ${clamp(120 * num.s, 12, 92)}px Arial, sans-serif`;
     ctx.fillText('36', num.x, num.y);
   }
   // Amber edge lights + PAPI (2 white / 2 red on glide).
@@ -366,7 +373,7 @@ function drawOutpost(ctx, cam, time) {
     ctx.strokeStyle = '#ffb347'; ctx.lineWidth = clamp(6 * pad.s, 2, 9);
     ctx.beginPath(); ctx.ellipse(pad.x, pad.y, 190 * pad.s, 52 * pad.s, 0, 0, 7); ctx.stroke();
     ctx.fillStyle = '#ffb347'; ctx.textAlign = 'center';
-    ctx.font = `900 ${clamp(90 * pad.s, 10, 64)}px Verdana`;
+    ctx.font = `900 ${clamp(90 * pad.s, 10, 64)}px Arial, sans-serif`;
     ctx.fillText('H', pad.x, pad.y + 24 * pad.s);
   }
 }

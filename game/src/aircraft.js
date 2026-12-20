@@ -42,7 +42,7 @@ export function drawJet(ctx, p, time, cx = W / 2, cy = H * 0.66, scale = 1) {
   for (const s of [-1, 1]) {
     shape(ctx, [[s * 34, 6], [s * 74, -96], [s * 104, -92], [s * 76, 22]], s < 0 ? '#e8f1f6' : '#ffffff');
     shape(ctx, [[s * 58, -58], [s * 74, -96], [s * 104, -92], [s * 88, -50]], '#ff5a36');
-    ctx.fillStyle = '#123d63'; ctx.font = '900 19px Verdana'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#123d63'; ctx.font = '900 19px Arial, sans-serif'; ctx.textAlign = 'center';
     ctx.save(); ctx.translate(s * 72, -34); ctx.rotate(s * 0.32); ctx.fillText('SAR', 0, 0); ctx.restore();
   }
   // Fuselage: shaded spine, orange cheatline, rescue titles.
@@ -51,7 +51,7 @@ export function drawJet(ctx, p, time, cx = W / 2, cy = H * 0.66, scale = 1) {
   body.addColorStop(0.72, '#e6f0f6'); body.addColorStop(1, '#8fa9ba');
   shape(ctx, [[-30, -118], [30, -118], [52, -30], [56, 52], [34, 88], [-34, 88], [-56, 52], [-52, -30]], body);
   shape(ctx, [[-54, 6], [54, 6], [56, 30], [-56, 30]], '#ff5a36');
-  ctx.fillStyle = '#123d63'; ctx.font = '900 17px Verdana'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#123d63'; ctx.font = '900 17px Arial, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('BOREALIS-9', 0, 24);
   // Canopy glass with aurora reflection.
   const glass = ctx.createLinearGradient(0, -150, 0, -70);
@@ -147,7 +147,7 @@ export function drawCockpit(ctx, p, state, time) {
     const x = 330 + i * 108, y = panelY + 184;
     ctx.fillStyle = col;
     ctx.beginPath(); ctx.roundRect(x, y, 96, 30, 6); ctx.fill();
-    ctx.fillStyle = col === '#33465e' || col === '#4a2c2c' || col === '#2c4a3a' ? '#cfe8f2' : '#071426'; ctx.font = '900 13px Verdana'; ctx.textAlign = 'center';
+    ctx.fillStyle = col === '#33465e' || col === '#4a2c2c' || col === '#2c4a3a' ? '#cfe8f2' : '#071426'; ctx.font = '900 13px Arial, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(label, x + 48, y + 20);
   });
   void time;
@@ -156,7 +156,7 @@ export function drawCockpit(ctx, p, state, time) {
 function mfdFrame(ctx, x, y, w, h, title) {
   ctx.fillStyle = '#04101e'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill();
   ctx.strokeStyle = '#3d7d99'; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#7df0ff'; ctx.font = '900 15px Verdana'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#7df0ff'; ctx.font = '900 15px Arial, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText(title, x + 14, y + 24);
 }
 
@@ -180,7 +180,7 @@ function drawMfdTerrain(ctx, x, y, w, h, p, state) {
   ctx.lineTo(x + w / 2 - 10, y + h * 0.62 + 11); ctx.lineTo(x + w / 2 + 10, y + h * 0.62 + 11);
   ctx.closePath(); ctx.fill();
   ctx.fillStyle = 'rgba(4,16,30,0.88)'; ctx.fillRect(x + 8, y + h - 34, w - 16, 28);
-  ctx.fillStyle = '#aef4ff'; ctx.font = '700 15px Verdana';
+  ctx.fillStyle = '#aef4ff'; ctx.font = '700 15px Arial, sans-serif';
   ctx.fillText(`AGL ${fmt(Math.max(0, p.agl * 3.281))} FT`, x + 14, y + h - 14);
   ctx.fillText(`SCORE ${fmt(state.mission.score)}`, x + w - 118, y + h - 14);
 }
@@ -213,12 +213,12 @@ function drawMfdEngine(ctx, x, y, w, h, p, state) {
   ];
   rows.forEach(([label, v, unit], i) => {
     const yy = y + 50 + i * 27;
-    ctx.fillStyle = '#aef4ff'; ctx.font = '700 15px Verdana'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#aef4ff'; ctx.font = '700 15px Arial, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText(label, x + 14, yy + 5);
     ctx.fillStyle = '#123d63'; ctx.fillRect(x + 84, yy - 9, 104, 15);
     ctx.fillStyle = i === 2 && p.fuel < 25 ? '#ffb347' : '#39f2b0';
     ctx.fillRect(x + 84, yy - 9, clamp(v, 0, 100) * 1.04, 15);
-    ctx.fillStyle = '#fff'; ctx.font = '900 15px Verdana';
+    ctx.fillStyle = '#fff'; ctx.font = '900 15px Arial, sans-serif';
     ctx.fillText(i === 3 ? p.g.toFixed(1) : `${fmt(v)}${unit}`, x + 196, yy + 5);
   });
   void state;

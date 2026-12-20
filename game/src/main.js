@@ -69,7 +69,7 @@ const input = makeInput(canvas, {
 
 function render() {
   const cam = makeCamera(state.plane, state.camera);
-  drawSky(ctx, cam, state.time);
+  drawSky(ctx, cam, state.time, state.mission.phase);
   drawTerrain(ctx, cam);
   drawObjects(ctx, cam, state, state.time);
   if (state.camera === 'cockpit') {
@@ -95,14 +95,14 @@ function drawTitle() {
   ctx.beginPath(); ctx.roundRect(W / 2 - 430, 210, 860, 330, 24); ctx.fill();
   ctx.strokeStyle = 'rgba(125,240,255,0.8)'; ctx.lineWidth = 3; ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 72px Verdana';
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 72px Arial, sans-serif';
   ctx.fillText(TITLE, W / 2, 300);
-  ctx.fillStyle = '#39f2b0'; ctx.font = '900 36px Verdana';
+  ctx.fillStyle = '#39f2b0'; ctx.font = '900 36px Arial, sans-serif';
   ctx.fillText(SUBTITLE, W / 2, 352);
-  ctx.fillStyle = '#dff8ff'; ctx.font = '700 21px Verdana';
+  ctx.fillStyle = '#dff8ff'; ctx.font = '700 21px Arial, sans-serif';
   ctx.fillText('Fly the fjord gates · drop supplies on the caldera outpost', W / 2, 408);
   ctx.fillText('escort the icebreaker · land on ice runway 36', W / 2, 440);
-  ctx.fillStyle = '#ffb347'; ctx.font = '900 24px Verdana';
+  ctx.fillStyle = '#ffb347'; ctx.font = '900 24px Arial, sans-serif';
   ctx.fillText('CLICK OR PRESS ANY KEY TO FLY', W / 2, 496);
 }
 
@@ -111,9 +111,9 @@ function drawCentrePanel(title, sub) {
   ctx.beginPath(); ctx.roundRect(W / 2 - 420, 300, 840, 170, 22); ctx.fill();
   ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 3; ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff'; ctx.font = '900 46px Verdana';
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 46px Arial, sans-serif';
   ctx.fillText(title, W / 2, 378);
-  ctx.fillStyle = '#aef4ff'; ctx.font = '700 21px Verdana';
+  ctx.fillStyle = '#aef4ff'; ctx.font = '700 21px Arial, sans-serif';
   ctx.fillText(sub, W / 2, 424);
 }
 

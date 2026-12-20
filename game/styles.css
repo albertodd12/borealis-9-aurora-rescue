@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#071426;overflow:hidden;font-family:Verdana,Geneva,sans-serif}
+html,body{margin:0;height:100%;background:#071426;overflow:hidden;font-family:Arial, sans-serif,Geneva,sans-serif}
 #stage{height:100%;display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 0%,#12365c 0%,#071426 62%)}
 #game{width:min(100vw,160vh);height:auto;aspect-ratio:1280/800;display:block;box-shadow:0 24px 80px rgba(0,0,0,.55);background:#0b1f33}
 #touch{display:none}
